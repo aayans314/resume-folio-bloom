@@ -1,130 +1,99 @@
-﻿import { useState, useEffect } from "react";
-import { Button } from "@/components/ui/button";
-import { Menu, X, FileDown } from "lucide-react";
+import { useEffect, useRef, useState } from "react";
+import { ArrowDownLeft, X } from "lucide-react";
 
-const Navigation = () => {
-  const [isScrolled, setIsScrolled] = useState(false);
-  const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+const sections = [
+  ["top", "Intro"],
+  ["about", "About"],
+  ["projects", "Projects"],
+  ["experience", "Experience"],
+  ["skills", "Skills"],
+  ["notes", "Notes"],
+  ["contact", "Contact"],
+];
+
+export default function Navigation() {
+  const [open, setOpen] = useState(false);
+  const nav = useRef<HTMLElement>(null);
+  const toggle = useRef<HTMLButtonElement>(null);
+  const [active, setActive] = useState("top");
 
   useEffect(() => {
-    const handleScroll = () => {
-      setIsScrolled(window.scrollY > 50);
-    };
-    window.addEventListener("scroll", handleScroll);
-    return () => window.removeEventListener("scroll", handleScroll);
-  }, []);
-
-  const navItems = [
-    { label: "About", href: "#about" },
-    { label: "Education", href: "#education" },
-    { label: "Experience", href: "#experience" },
-    { label: "Projects", href: "#projects" },
-    { label: "Skills", href: "#skills" },
-    { label: "Leadership", href: "#leadership" },
-    { label: "Contact", href: "#contact" },
-  ];
-
-  const scrollToSection = (href: string) => {
-    const element = document.querySelector(href);
-    if (element) {
-      element.scrollIntoView({ behavior: "smooth" });
-      setIsMobileMenuOpen(false);
+    if (!open) return;
+    const targets = sections.map(([id]) => document.getElementById(id));
+    function update() {
+      const end = scrollY + innerHeight >= document.documentElement.scrollHeight - 2;
+      const here = targets.filter((el) => el?.getBoundingClientRect().top <= innerHeight * 0.36);
+      setActive(end ? "contact" : (here[here.length - 1]?.id ?? "top"));
     }
-  };
+    function outside(e: Event) {
+      if (!nav.current?.contains(e.target as Node)) setOpen(false);
+    }
+    function escape(e: KeyboardEvent) {
+      if (e.key === "Escape") {
+        setOpen(false);
+        toggle.current?.focus();
+      }
+    }
+    update();
+    window.addEventListener("scroll", update, { passive: true });
+    window.addEventListener("resize", update);
+    document.addEventListener("keydown", escape);
+    document.addEventListener("pointerdown", outside);
+    document.addEventListener("focusin", outside);
+    return () => {
+      window.removeEventListener("scroll", update);
+      window.removeEventListener("resize", update);
+      document.removeEventListener("keydown", escape);
+      document.removeEventListener("pointerdown", outside);
+      document.removeEventListener("focusin", outside);
+    };
+  }, [open]);
 
   return (
-    <nav
-      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
-        isScrolled
-          ? "bg-background/80 backdrop-blur-lg border-b border-border shadow-md"
-          : "bg-transparent"
-      }`}
-    >
-      <div className="container mx-auto px-4">
-        <div className="flex items-center justify-between h-16">
-          <a
-            href="#"
-            className="text-xl font-bold bg-gradient-to-r from-primary to-accent bg-clip-text text-transparent"
-            onClick={(e) => {
-              e.preventDefault();
-              window.scrollTo({ top: 0, behavior: "smooth" });
-            }}
+    <nav className="section-menu" ref={nav} aria-label="Sections">
+      <button
+        ref={toggle}
+        type="button"
+        className="menu-toggle"
+        aria-expanded={open}
+        aria-controls="sections"
+        aria-label={open ? "Close menu" : "Open menu"}
+        onClick={() => setOpen(!open)}
+      >
+        <svg className="menu-ring" viewBox="0 0 48 48" aria-hidden="true">
+          <circle cx="24" cy="24" r="23" pathLength="100" />
+        </svg>
+        {open ? (
+          <X size={20} />
+        ) : (
+          <svg
+            width="24"
+            height="24"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="1.5"
+            strokeLinecap="round"
+            aria-hidden="true"
           >
-            Aayan Shah
-          </a>
-
-          {/* Desktop Navigation */}
-          <div className="hidden md:flex items-center gap-6">
-            {navItems.map((item) => (
-              <a
-                key={item.href}
-                href={item.href}
-                onClick={(e) => {
-                  e.preventDefault();
-                  scrollToSection(item.href);
-                }}
-                className="text-sm font-medium text-foreground/80 hover:text-accent transition-colors"
-              >
-                {item.label}
-              </a>
-            ))}
-            <Button size="sm" className="gap-2" asChild>
-              <a href="/resume.pdf" download>
-                <FileDown className="h-4 w-4" />
-                Resume
-              </a>
-            </Button>
-          </div>
-
-          {/* Mobile Menu Button */}
-          <button
-            className="md:hidden p-2"
-            onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-          >
-            {isMobileMenuOpen ? (
-              <X className="h-6 w-6" />
-            ) : (
-              <Menu className="h-6 w-6" />
-            )}
-          </button>
-        </div>
-
-        {/* Mobile Menu */}
-        {isMobileMenuOpen && (
-          <div className="md:hidden py-4 border-t border-border bg-background/95 backdrop-blur-lg">
-            <div className="flex flex-col gap-4">
-              {navItems.map((item) => (
-                <a
-                  key={item.href}
-                  href={item.href}
-                  onClick={(e) => {
-                    e.preventDefault();
-                    scrollToSection(item.href);
-                  }}
-                  className="text-sm font-medium text-foreground/80 hover:text-accent transition-colors px-4"
-                >
-                  {item.label}
-                </a>
-              ))}
-              <div className="px-4">
-                <Button size="sm" className="w-full gap-2" asChild>
-                  <a href="/resume.pdf" download>
-                    <FileDown className="h-4 w-4" />
-                    Download Resume
-                  </a>
-                </Button>
-              </div>
-            </div>
-          </div>
+            <path d="M4 7h16M4 12h16M9 17h11" />
+          </svg>
         )}
+      </button>
+      <div id="sections" hidden={!open}>
+        {sections.map(([id, label], i) => (
+          <a
+            key={id}
+            href={"#" + id}
+            onClick={() => setOpen(false)}
+            aria-current={id === active ? "location" : undefined}
+          >
+            <span aria-hidden="true">{i === 0 ? "✦" : "0" + (i - 1)}</span>
+            {label}
+            <ArrowDownLeft size={17} />
+          </a>
+        ))}
       </div>
     </nav>
   );
-};
-
-export default Navigation;
-
-
-
-
-
+}

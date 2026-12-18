@@ -1,0 +1,154 @@
+.globe {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  pointer-events: none;
+  user-select: none;
+  -webkit-user-select: none;
+  touch-action: pan-y pinch-zoom;
+  container-type: inline-size;
+  cursor: grab;
+  isolation: isolate;
+}
+.globe[data-active="true"] {
+  pointer-events: auto;
+}
+.globe:active {
+  cursor: grabbing;
+}
+.globe-surface,
+.globe-surface canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  pointer-events: none;
+}
+.globe-surface {
+  overflow: hidden;
+  background: radial-gradient(circle at 28% 24%, #477ba6, #142c50 41%, #020511 80%);
+  box-shadow:
+    -1.4cqw -1cqw 5cqw -1cqw #68b3f38a,
+    -7cqw -6cqw 17cqw -7cqw #4784e356,
+    0 0 1px 1px #5689c658;
+}
+.globe-surface::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  box-shadow: inset 0.45cqw 0.4cqw 1.6cqw -0.45cqw #bdeaffc2;
+}
+.globe-pin {
+  --glow: #ffd599;
+  position: absolute;
+  top: 0;
+  left: 0;
+  margin: -14px;
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  border: none;
+  border-radius: 50%;
+  background: none;
+  font: 500 clamp(11px, 3cqw, 14px) / 1.12 var(--sans);
+  color: var(--ink);
+  cursor: pointer;
+  pointer-events: none;
+  touch-action: pan-y pinch-zoom;
+}
+.globe-pin::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: var(--length);
+  height: 1px;
+  transform-origin: left center;
+  transform: rotate(var(--bearing));
+  background: linear-gradient(to right, #ffdfaa, #ffdfaa88);
+  pointer-events: none;
+}
+.globe-pin[aria-pressed="true"] {
+  z-index: 1;
+}
+.globe[data-active="true"] .globe-pin::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  pointer-events: auto;
+  transform: translate(var(--hit-x, 0), var(--hit-y, 0));
+}
+.globe[data-active="true"] .globe-place {
+  pointer-events: auto;
+}
+.globe-light {
+  display: block;
+  margin: auto;
+  width: clamp(4px, 1.2cqw, 7px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow:
+    0 0 0 1px #ffbd68,
+    0 0 5px 2px #f38725d4,
+    0 0 15px 3px #ff9b398c;
+}
+.globe-pin[aria-pressed="true"] .globe-light::before {
+  content: "";
+  position: absolute;
+  inset: 5px;
+  border: 1px solid #ffd9a0c4;
+  border-radius: 50%;
+}
+.globe-place {
+  position: absolute;
+  left: calc(50% + var(--dx));
+  top: calc(50% + var(--dy));
+  transform: translate(-50%, -50%);
+  border-radius: 4px;
+  padding: 5px 6px;
+  white-space: nowrap;
+  text-shadow: 0 1px 4px #000;
+  background: #050a16a8;
+  box-shadow: 0 1px 9px #0205125c;
+}
+.globe-place span {
+  position: absolute;
+  left: 50%;
+  top: 100%;
+  transform: translateX(-50%);
+  padding: 4px 7px;
+  border-radius: 4px;
+  color: #ffe2b1;
+  background: #070b15ed;
+  font: 400 0.92em var(--mono);
+  visibility: hidden;
+  pointer-events: none;
+}
+.globe-pin[aria-pressed="true"] .globe-place {
+  color: var(--glow);
+  background: #100e13cc;
+}
+.globe-date-top .globe-place span {
+  top: auto;
+  bottom: 100%;
+}
+.globe-pin:is(:focus-visible, [data-pinned="true"]) {
+  z-index: 2;
+}
+.globe-pin:is(:focus-visible, [data-pinned="true"]) .globe-place span {
+  visibility: visible;
+}
+@media (hover: hover) {
+  .globe-pin:hover {
+    z-index: 3;
+  }
+  .globe-pin:hover .globe-place span {
+    visibility: visible;
+  }
+}
+.globe[data-active="false"] .globe-pin {
+  visibility: hidden;
+}

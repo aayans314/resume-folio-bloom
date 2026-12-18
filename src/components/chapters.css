@@ -1,0 +1,194 @@
+.contact p:not(.eyebrow) {
+  color: #bcc0ca;
+  margin-top: 20px;
+  max-width: 61ch;
+  font-size: clamp(16px, 1.28vw, 20px);
+  line-height: 1.66;
+}
+.notebook {
+  padding-block: 100px;
+  overflow: hidden;
+}
+.paper {
+  position: relative;
+  isolation: isolate;
+  transform: rotate(-1deg);
+  background:
+    repeating-linear-gradient(transparent 0 35px, #6a8a9954 35px 36px),
+    linear-gradient(90deg, #ede6d5 0 6%, #df928a 6% calc(6% + 1px), #f1ebdc calc(6% + 1px), #e5dfcc);
+  color: #33333b;
+  padding: 66px 8% 75px;
+  box-shadow:
+    1px 5px #ada998,
+    2px 7px #dad3c1,
+    0 15px 30px #02020255;
+  font-family: var(--pen);
+}
+.paper:before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.2;
+  background: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='a'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.91' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' opacity='.7' filter='url(%23a)'/%3E%3C/svg%3E")
+    0 0 / 200px;
+}
+.paper .eyebrow {
+  color: #8e4b35;
+  margin-bottom: 14px;
+}
+.paper h2 {
+  font: 400 clamp(54px, 6vw, 90px) / 1 var(--pen);
+  margin-bottom: 24px;
+}
+.paper > p {
+  font-size: clamp(24px, 2.15vw, 35px);
+  line-height: 36px;
+  max-width: 55%;
+}
+.paper svg {
+  position: absolute;
+  right: 6%;
+  width: 34%;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: -1;
+}
+.paper details {
+  background: #f2eddf;
+  cursor: pointer;
+  padding: 12px;
+  font: 18px/1.6 var(--sans);
+  white-space: pre-line;
+}
+.paper details p {
+  margin-top: 15px;
+}
+.paper:has(details) {
+  padding-bottom: 40px;
+}
+.paper:has(details) svg {
+  display: none;
+}
+.paper summary {
+  font-family: var(--pen);
+  font-size: 28px;
+}
+.contact.chapter {
+  display: grid;
+  grid-template-columns: 1fr 42%;
+  align-items: center;
+  padding-bottom: 38px;
+  background: radial-gradient(ellipse at 72% 64%, #16223680 0%, transparent 45%);
+  overflow: hidden;
+}
+.telescope {
+  display: block;
+  aspect-ratio: 500 / 420;
+  width: 100%;
+  pointer-events: none;
+}
+.contact footer {
+  grid-column: 1/-1;
+  padding-top: 28px;
+  border-top: 1px solid var(--line);
+  margin-top: 80px;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 16px;
+  justify-content: space-between;
+  font-size: 14px;
+  color: var(--muted);
+}
+.observers {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font: 12px var(--mono);
+}
+.observers b,
+.observers svg {
+  color: var(--gold);
+  font-weight: 400;
+}
+.contact a,
+.email,
+.outgoing {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.email {
+  margin-top: 34px;
+  position: relative;
+  gap: 16px;
+  color: var(--gold);
+  width: fit-content;
+}
+.email a {
+  font: 360 clamp(22px, 2.85vw, 48px) var(--serif);
+  letter-spacing: -0.035em;
+}
+.email + .email {
+  margin-top: 17px;
+}
+.email button {
+  padding: 10px;
+}
+.email small {
+  position: absolute;
+  right: 0;
+  top: 100%;
+}
+.outgoing {
+  margin-top: 30px;
+  gap: 26px;
+}
+.contact a:hover {
+  color: var(--gold);
+  text-decoration: underline;
+  text-underline-offset: 6px;
+}
+@media (max-width: 850px) {
+  .contact.chapter {
+    grid-template-columns: 100%;
+  }
+  .email a {
+    font-size: min(5.65vw, 40px);
+  }
+  .email {
+    gap: 4px;
+  }
+  .telescope {
+    margin: 16px auto -10px;
+    max-width: 390px;
+  }
+  .contact footer {
+    margin-top: 30px;
+    font-size: 12px;
+  }
+  .outgoing {
+    gap: 20px;
+    font-size: 14px;
+  }
+  .paper {
+    padding: 38px 10% 22px;
+  }
+  .paper > p {
+    max-width: none;
+  }
+  .paper svg {
+    position: static;
+    transform: none;
+    width: 80%;
+    margin: 22px auto 0;
+  }
+}
+@media (max-width: 540px) {
+  .observers {
+    order: 1;
+    width: 100%;
+    justify-content: center;
+  }
+}

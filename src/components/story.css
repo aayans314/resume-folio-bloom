@@ -1,0 +1,316 @@
+.bio-anchor {
+  position: absolute;
+  top: calc((100% - 100svh) * var(--at));
+  pointer-events: none;
+}
+.bio-anchor span {
+  display: block;
+}
+.questions {
+  max-width: min(37vw, 660px);
+}
+.question-note {
+  font: clamp(23px, 2.2vw, 38px) var(--pen);
+  color: var(--gold);
+  margin-bottom: 1em;
+}
+.intro .questions h2 {
+  font-size: min(5.4vw, 9.5svh, 98px);
+  line-height: 1.04;
+  text-wrap: pretty;
+}
+.intro .questions h2 em {
+  color: #ffda9b;
+}
+.intro .questions h2 span {
+  display: block;
+  font-size: 0.7em;
+  line-height: 1.28;
+}
+.sky[data-stage="1"] .intro {
+  pointer-events: none;
+}
+.profile {
+  --reveal: 0;
+  position: absolute;
+  inset: 9% max(8vw, (100vw - 1280px)/2) 15%;
+  display: grid;
+  align-items: center;
+  grid-template-columns: 56% 1fr;
+  gap: 7%;
+  opacity: var(--reveal);
+}
+.profile[aria-hidden="true"] {
+  pointer-events: none;
+  visibility: hidden;
+}
+.profile-copy {
+  grid-area: 1/1;
+  transform: translate3d(0, calc((1 - var(--reveal)) * 40px), 0);
+}
+.profile figure {
+  width: min(100%, 38svh, 400px);
+  justify-self: center;
+  grid-area: 1/2;
+  position: relative;
+  padding: clamp(7px, 1vw, 14px) clamp(7px, 1vw, 14px) 0;
+  background: #f3eee1;
+  color: #2d303b;
+  box-shadow: 0 21px 64px #0009;
+  transform: translate3d(calc((1 - var(--reveal)) * 50px), 0, 0) rotate(calc(13deg - var(--reveal) * 18deg))
+    scale(calc(0.75 + 0.25 * var(--reveal)));
+}
+.profile figure img {
+  width: 100%;
+  aspect-ratio: 0.78;
+  height: auto;
+  object-fit: cover;
+  object-position: 50% 17%;
+  filter: saturate(0.8);
+}
+.profile figcaption {
+  font: clamp(17px, 1.7vw, 27px) / 1.9 var(--pen);
+  text-align: center;
+}
+.profile-copy h2 {
+  font-size: min(5vw, 8svh, 85px);
+  max-width: 10em;
+}
+.profile-copy h2 em {
+  display: block;
+  width: fit-content;
+}
+.interests,
+.courses p {
+  font-size: clamp(16px, 1.23vw, 21px);
+  color: #c4c6cf;
+  line-height: 1.57;
+  margin-top: 1em;
+  max-width: 58ch;
+}
+.degrees {
+  margin-top: min(2.5svh, 28px);
+  border-top: 1px solid var(--line);
+  max-width: 610px;
+}
+.degrees h3,
+.courses h3 {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+  margin-top: min(2.1svh, 20px);
+  font-size: clamp(17px, 1.46vw, 22px);
+  font-weight: 550;
+}
+.degrees small {
+  font: 12px var(--mono);
+  color: var(--gold);
+  white-space: nowrap;
+}
+.degrees p {
+  font-size: clamp(14px, 1.07vw, 17px);
+  margin-top: 4px;
+  color: #c4c6cf;
+}
+.degrees button {
+  font-size: 15px;
+  color: var(--gold);
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  padding: 10px 0;
+  margin-top: 6px;
+}
+.degrees button:hover {
+  color: white;
+}
+.degrees button svg {
+  transition: transform 0.25s;
+}
+.degrees button[aria-expanded="true"] svg {
+  transform: rotate(180deg);
+}
+.profile:has(.courses) {
+  overflow-y: auto;
+  align-content: safe center;
+  scrollbar-width: thin;
+  scrollbar-color: var(--line) transparent;
+}
+.profile:has(.courses) .interests {
+  display: none;
+}
+.profile:has(.courses) .profile-copy h2 {
+  font-size: min(4vw, 5svh);
+}
+@media (max-width: 760px), (max-height: 760px) {
+  .profile:has(.courses) .profile-heading {
+    display: none;
+  }
+  .profile:has(.courses) .degrees {
+    border: 0;
+    margin-top: 0;
+  }
+}
+@media (max-width: 760px) and (min-height: 541px) {
+  .profile:has(.courses) figure {
+    display: none;
+  }
+}
+.courses {
+  padding: 1px 0 12px 16px;
+  border-left: 1px solid #f5c58270;
+}
+.courses h3 {
+  color: var(--gold);
+  font-size: 16px;
+  margin-top: 12px;
+}
+.courses h3:first-child {
+  margin-top: 0;
+}
+@media (min-width: 761px) and (max-height: 790px) {
+  .profile .eyebrow {
+    margin-bottom: 9px;
+  }
+  .profile-copy h2 {
+    font-size: min(4.3vw, 7svh);
+  }
+  .interests {
+    font-size: 15px;
+    margin-top: 10px;
+  }
+  .degrees h3 {
+    margin-top: 10px;
+    font-size: 17px;
+  }
+  .degrees {
+    margin-top: 12px;
+  }
+  .degrees p {
+    font-size: 14px;
+  }
+}
+@media (max-width: 760px) and (min-height: 541px) {
+  .sky[data-stage="1"] .intro {
+    top: 11%;
+  }
+  .questions {
+    max-width: 87vw;
+  }
+  .question-note {
+    margin-bottom: 0.45em;
+    font-size: min(6.5vw, 3.8svh);
+  }
+  .intro .questions h2 {
+    font-size: min(10.3vw, 5.8svh);
+    max-width: 12em;
+  }
+  .sky[data-stage="1"] .shade {
+    background: linear-gradient(to bottom, #060810a8 12%, transparent 49%);
+  }
+  .profile {
+    inset: 9% 6% 12%;
+    grid-template-columns: 56% 1fr;
+    column-gap: 5%;
+    row-gap: 0;
+    align-content: center;
+  }
+  .profile-copy {
+    display: contents;
+  }
+  .profile-heading {
+    grid-area: 1/1;
+  }
+  .profile-copy h2 {
+    font-size: min(8vw, 4.7svh);
+    min-height: 2.2em;
+  }
+  .profile-copy .eyebrow {
+    font-size: 10px;
+    margin-bottom: 12px;
+  }
+  .interests,
+  .degrees {
+    grid-column: 1/-1;
+  }
+  .interests {
+    font-size: min(4vw, 2.1svh);
+    line-height: 1.46;
+    margin-top: 2.6svh;
+  }
+  .profile figure {
+    width: min(32vw, 16svh);
+    padding: 5px 5px 0;
+  }
+  .profile figcaption {
+    font-size: min(3.3vw, 1.7svh);
+    white-space: nowrap;
+  }
+  .degrees h3 {
+    font-size: min(4.8vw, 2.5svh);
+    margin-top: 1.7svh;
+  }
+  .degrees small {
+    font-size: 10px;
+  }
+  .degrees p {
+    font-size: min(3.75vw, 1.93svh);
+    line-height: 1.48;
+  }
+  .degrees button {
+    font-size: 14px;
+  }
+}
+@media (max-height: 540px) {
+  .profile {
+    inset: 6% 5% 15%;
+    grid-template-columns: 65% 1fr;
+    gap: 2%;
+  }
+  .profile-copy h2 {
+    font-size: min(5vw, 7svh);
+    max-width: none;
+  }
+  .profile-copy h2 em {
+    display: inline;
+  }
+  .profile .eyebrow {
+    display: none;
+  }
+  .interests,
+  .degrees p {
+    font-size: clamp(11px, 3.35svh, 15px);
+    margin-top: 3px;
+    line-height: 1.32;
+  }
+  .degrees {
+    margin-top: 6px;
+  }
+  .degrees h3 {
+    font-size: min(4.1svh, 17px);
+    margin-top: 5px;
+  }
+  .degrees button {
+    font-size: 12px;
+    padding: 3px 0;
+    margin-top: 6px;
+  }
+  .degrees small {
+    font-size: 10px;
+  }
+  .profile figure {
+    padding: 5px 5px 0;
+    width: min(95%, 34svh);
+  }
+  .profile figcaption {
+    font-size: min(3.65svh, 2.1vw);
+  }
+  .intro .questions h2 {
+    font-size: min(5.2vw, 10svh);
+  }
+  .question-note {
+    font-size: 18px;
+    margin-bottom: 6px;
+  }
+}

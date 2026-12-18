@@ -1,0 +1,150 @@
+﻿.project-demo {
+  container-type: inline-size;
+  color: var(--ink);
+  font-family: var(--sans);
+  min-width: 0;
+  width: 100%;
+  margin-block: 1.3rem;
+}
+.pd-layout, .pd-embed {
+  padding: clamp(16px, 3cqw, 36px);
+  border: 1px solid var(--line);
+  background: radial-gradient(ellipse at 10% 30%, #ffdca407, transparent 50%), #090b11;
+}
+.pd-layout {
+  display: grid;
+  align-items: center;
+  grid-template-columns: minmax(0, .95fr) minmax(0, 1.05fr);
+  gap: clamp(20px, 4cqw, 52px);
+}
+.project-demo .pd-body h4 {
+  margin: 0;
+  font: 400 clamp(30px, 3.5cqw, 42px)/1.1 var(--serif);
+  letter-spacing: -.015em;
+  color: var(--ink);
+}
+.project-demo .pd-body p {
+  max-width: 64ch;
+  font: 400 14px/1.55 var(--sans);
+  margin: .65rem 0 0;
+  color: var(--muted);
+}
+.project-demo .pd-buttons {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.pd-body .pd-buttons { margin-top: 1rem; }
+.project-demo .pd-buttons :is(button, a) {
+  display: inline-flex;
+  gap: 6px;
+  align-items: center;
+  padding: 0 13px;
+  min-height: 42px;
+  font: 500 13px/1 var(--sans);
+  background: none;
+  border: 1px solid var(--line);
+  color: var(--ink);
+  border-radius: 4px;
+  cursor: pointer;
+  transition: border-color .2s;
+}
+.project-demo .pd-buttons svg { height: 14px; width: 14px; }
+.project-demo .pd-buttons :is(button:enabled, a):hover { border-color: var(--gold); }
+.project-demo .pd-buttons button[aria-pressed=true],
+.project-demo .pd-buttons button:first-child:not([aria-pressed]) {
+  color: #13100f;
+  border-color: var(--gold);
+  background: var(--gold);
+}
+.project-demo .pd-buttons button:disabled { opacity: .45; cursor: default; }
+.pd-readout, .pd-registers, .pd-list, .pd-inputs, .pd-flags {
+  font: 400 13px/1.6 var(--mono);
+}
+.pd-readout {
+  border-top: 1px solid var(--line);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 5px 15px;
+  margin-top: 18px;
+  padding-top: 16px;
+}
+.pd-readout output { color: var(--gold); }
+.pd-optics {
+  width: 100%;
+  max-width: 510px;
+  justify-self: center;
+  fill: var(--ink);
+  text-anchor: middle;
+  font: 400 15px var(--mono);
+}
+.pd-equation path { fill: none; stroke: var(--muted); }
+.pd-equation text { font-size: 14px; }
+.pd-equation text:nth-of-type(-n+3) { fill: var(--gold); }
+.pd-inputs { margin-top: 1rem; }
+.pd-inputs label {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 1.1rem;
+  min-height: 34px;
+}
+.pd-inputs input {
+  width: 100%;
+  min-width: 0;
+  accent-color: var(--gold);
+  cursor: pointer;
+  height: 32px;
+}
+.pd-inputs span { color: var(--gold); }
+.pd-list { list-style: none; padding: 0; margin: 0; }
+.pd-list li {
+  display: grid;
+  grid-template-columns: 3ch 7ch 1fr;
+  padding: 3px 10px;
+  gap: .5ch;
+  color: var(--muted);
+  border-left: 2px solid transparent;
+}
+.pd-list code { font: inherit; color: var(--ink); }
+.pd-list li[aria-current] {
+  background: #e7b9661a;
+  border-color: var(--gold);
+  color: var(--gold);
+}
+.pd-list li[aria-current] code { color: inherit; }
+.pd-registers {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  margin: 24px 0 12px;
+  text-align: center;
+}
+.pd-registers dt { color: var(--muted); }
+.pd-registers dd { margin: 0; font-size: 21px; }
+.pd-registers div + div { border-left: 1px solid var(--line); }
+.pd-flags { display: flex; flex-wrap: wrap; justify-content: space-between; color: var(--muted); }
+.pd-embed {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+}
+.pd-embed .fold { margin-top: -20px; }
+.pd-embed iframe { display: block; width: 100%; margin-top: 20px; border: 0; }
+.pd-map { height: clamp(470px, 64vh, 830px); }
+.pd-video { aspect-ratio: 16/9; }
+@container (max-width: 670px) {
+  .pd-layout { grid-template-columns: 100%; }
+  .pd-optics { max-width: 370px; }
+  .pd-list li { padding: 1px 5px; }
+  .project-demo .pd-buttons :is(button, a) { padding-inline: 8px; gap: 4px; }
+  .pd-buttons { gap: 6px; }
+}
+@container (max-width: 340px) {
+  .pd-list, .pd-readout, .pd-flags { font-size: 12px; }
+  .project-demo .pd-buttons svg { display: none; }
+}

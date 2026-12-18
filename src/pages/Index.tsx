@@ -1,45 +1,51 @@
+import { useEffect } from "react";
 import Navigation from "@/components/Navigation";
 import Hero from "@/components/Hero";
-import About from "@/components/About";
-import Education from "@/components/Education";
-import Experience from "@/components/Experience";
 import Projects from "@/components/Projects";
+import Experience from "@/components/Experience";
 import Skills from "@/components/Skills";
-import Leadership from "@/components/Leadership";
+import Notes from "@/components/Notes";
 import Contact from "@/components/Contact";
-import Footer from "@/components/Footer";
-import bgImage from "../../assets/hdbgg.jpg";
-import ParticleBackground from "@/components/ParticleBackground";
+import Atmosphere from "@/components/Atmosphere";
+import { WaveBand } from "@/components/Waves";
 
-const Index = () => {
+export default function Index() {
+  useEffect(() => {
+    const reduced = matchMedia("(prefers-reduced-motion: reduce)");
+    function press(event: MouseEvent) {
+      if (reduced.matches || !(event.target instanceof Element)) return;
+      const control = event.target.closest("button, a, summary, .prism-ray");
+      if (!control) return;
+      // Leave the projected coordinates of orbiting bodies and map pins alone.
+      const face = control.querySelector(".globe-light, .orbit-world") ?? control;
+      const frames =
+        face instanceof SVGElement
+          ? [{ opacity: 1 }, { opacity: 0.48, offset: 0.32 }, { opacity: 1 }]
+          : [{ scale: 1 }, { scale: 0.95, offset: 0.32 }, { scale: 1 }];
+      face.animate(frames, { duration: 240, easing: "ease-out" });
+    }
+    document.addEventListener("click", press, true);
+    return () => document.removeEventListener("click", press, true);
+  }, []);
+
   return (
-    <div className="min-h-screen">
+    <>
+      <a className="jump" href="#projects">
+        Skip to projects
+      </a>
       <Navigation />
-      {/* Hero has particles only, no background image */}
-      <Hero />
-
-      {/* Background after Hero: dark, focused tone over image */}
-      <div
-        className="relative bg-fixed bg-cover bg-center"
-        style={{ backgroundImage: `url(${bgImage})` }}
-      >
-        {/* Darken image for contrast */}
-        <div className="absolute inset-0 bg-gradient-to-b from-black/80 via-black/70 to-black/85" />
-        {/* Particles over image, under content */}
-        <ParticleBackground />
-        <div className="relative z-10">
-          <About />
-          <Education />
-          <Experience />
+      <main>
+        <Atmosphere />
+        <Hero />
+        <div id="chapters">
           <Projects />
+          <WaveBand />
+          <Experience />
           <Skills />
-          <Leadership />
+          <Notes />
           <Contact />
-          <Footer />
         </div>
-      </div>
-    </div>
+      </main>
+    </>
   );
-};
-
-export default Index;
+}

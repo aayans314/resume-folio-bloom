@@ -1,157 +1,116 @@
-import { useState } from "react";
-import { Card } from "@/components/ui/card";
-import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
-import { Textarea } from "@/components/ui/textarea";
-import { Label } from "@/components/ui/label";
-import { Mail, MapPin, Phone, Github, Linkedin, Send } from "lucide-react";
-import { useToast } from "@/hooks/use-toast";
-import portfolioData from "@/data/portfolio.json";
+import { useEffect, useRef, useState } from "react";
+import { ArrowUp, ArrowUpRight, Check, Copy, Radio } from "lucide-react";
+import { personal } from "@/data/portfolio.json";
+import { mountTelescope } from "./telescope";
 
-const Contact = () => {
-  const { personal } = portfolioData;
-  const { toast } = useToast();
-  const [isSubmitting, setIsSubmitting] = useState(false);
+function Telescope() {
+  const ref = useRef<HTMLCanvasElement>(null);
+  useEffect(() => mountTelescope(ref.current), []);
+  return <canvas ref={ref} className="telescope" aria-hidden="true" />;
+}
 
-  const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
-    e.preventDefault();
-    setIsSubmitting(true);
-
-    // Simulate form submission
-    setTimeout(() => {
-      toast({
-        title: "Message sent!",
-        description: "Thank you for reaching out. I'll get back to you soon.",
-      });
-      setIsSubmitting(false);
-      (e.target as HTMLFormElement).reset();
-    }, 1000);
-  };
-
+function Email({ address }: { address: string }) {
+  const [message, setMessage] = useState("");
+  const timer = useRef<number>();
+  useEffect(() => () => window.clearTimeout(timer.current), []);
+  async function copyEmail() {
+    try {
+      await navigator.clipboard.writeText(address);
+      setMessage("Copied");
+    } catch {
+      setMessage("Select the address to copy");
+    }
+    window.clearTimeout(timer.current);
+    timer.current = window.setTimeout(() => setMessage(""), 2500);
+  }
   return (
-    <section id="contact" className="py-20 bg-transparent">
-      <div className="container mx-auto px-4">
-        <div className="max-w-4xl mx-auto">
-          <div className="text-center mb-12">
-            <h2 className="text-4xl font-bold mb-4">Get In Touch</h2>
-            <p className="text-lg text-muted-foreground">
-              I'm always open to discussing new opportunities, collaborations, or just chatting about tech!
-            </p>
-          </div>
+    <div className="email">
+      <a href={"mailto:" + address}>{address}</a>
+      <button
+        type="button"
+        onClick={copyEmail}
+        title={message || "Copy email"}
+        aria-label={"Copy " + address}
+      >
+        {message === "Copied" ? <Check size={18} /> : <Copy size={18} />}
+      </button>
+      <small role="status">{message}</small>
+    </div>
+  );
+}
 
-          <div className="grid md:grid-cols-2 gap-8">
-            {/* Contact Information */}
-            <div className="space-y-6">
-              <Card className="p-6">
-                <h3 className="text-xl font-semibold mb-6">Contact Information</h3>
-                <div className="space-y-4">
-                  <a
-                    href={`mailto:${personal.email}`}
-                    className="flex items-center gap-3 text-muted-foreground hover:text-accent transition-colors group"
-                  >
-                    <div className="w-10 h-10 rounded-lg bg-accent/10 flex items-center justify-center group-hover:bg-accent/20 transition-colors">
-                      <Mail className="h-5 w-5 text-accent" />
-                    </div>
-                    <span>{personal.email}</span>
-                  </a>
+function Observers() {
+  const [count, setCount] = useState<number>();
+  useEffect(() => {
+    if (!import.meta.env.PROD || !["aayanshah.me", "www.aayanshah.me"].includes(location.hostname)) return;
+    const controller = new AbortController();
+    const timeout = window.setTimeout(() => controller.abort(), 5000);
+    async function observe() {
+      const key = "aayanshah_me_observers_d9b7743a";
+      const action = localStorage.getItem(key) ? "get" : "hit";
+      const response = await fetch("https://countapi.mileshilliard.com/api/v1/" + action + "/" + key, {
+        credentials: "omit",
+        referrerPolicy: "no-referrer",
+        cache: "no-store",
+        signal: controller.signal,
+      });
+      if (!response.ok) return;
+      const result = await response.json();
+      const total = Number(result.value);
+      if (!Number.isSafeInteger(total) || total < 1) return;
+      if (action === "hit") localStorage.setItem(key, "1");
+      setCount(total);
+    }
+    // Storage and third-party requests can both be blocked. The footer still works without the count.
+    observe()
+      .catch(() => {})
+      .finally(() => window.clearTimeout(timeout));
+    return () => {
+      window.clearTimeout(timeout);
+      controller.abort();
+    };
+  }, []);
+  if (count === undefined) return null;
+  return (
+    <span
+      className="observers"
+      title="Estimated visitors since launch of the counter, counted once per browser"
+    >
+      <Radio size={16} aria-hidden="true" /> Observers <b>{count.toLocaleString("en-US")}</b>
+    </span>
+  );
+}
 
-                  <a
-                    href={`tel:${personal.phone}`}
-                    className="flex items-center gap-3 text-muted-foreground hover:text-accent transition-colors group"
-                  >
-                    <div className="w-10 h-10 rounded-lg bg-accent/10 flex items-center justify-center group-hover:bg-accent/20 transition-colors">
-                      <Phone className="h-5 w-5 text-accent" />
-                    </div>
-                    <span>{personal.phone}</span>
-                  </a>
-
-                  <div className="flex items-center gap-3 text-muted-foreground">
-                    <div className="w-10 h-10 rounded-lg bg-accent/10 flex items-center justify-center">
-                      <MapPin className="h-5 w-5 text-accent" />
-                    </div>
-                    <span>{personal.location}</span>
-                  </div>
-                </div>
-              </Card>
-
-              <Card className="p-6">
-                <h3 className="text-xl font-semibold mb-6">Connect With Me</h3>
-                <div className="flex gap-4">
-                  <a
-                    href={personal.links.github}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="flex-1 flex items-center justify-center gap-2 p-3 rounded-lg bg-primary/10 hover:bg-primary/20 text-primary transition-colors"
-                  >
-                    <Github className="h-5 w-5" />
-                    <span className="font-medium">GitHub</span>
-                  </a>
-                  <a
-                    href={personal.links.linkedin}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="flex-1 flex items-center justify-center gap-2 p-3 rounded-lg bg-accent/10 hover:bg-accent/20 text-accent transition-colors"
-                  >
-                    <Linkedin className="h-5 w-5" />
-                    <span className="font-medium">LinkedIn</span>
-                  </a>
-                </div>
-              </Card>
-            </div>
-
-            {/* Contact Form */}
-            <Card className="p-6">
-              <h3 className="text-xl font-semibold mb-6">Send a Message</h3>
-              <form onSubmit={handleSubmit} className="space-y-4">
-                <div>
-                  <Label htmlFor="name">Name</Label>
-                  <Input
-                    id="name"
-                    name="name"
-                    placeholder="Your name"
-                    required
-                    className="mt-1"
-                  />
-                </div>
-
-                <div>
-                  <Label htmlFor="email">Email</Label>
-                  <Input
-                    id="email"
-                    name="email"
-                    type="email"
-                    placeholder="your.email@example.com"
-                    required
-                    className="mt-1"
-                  />
-                </div>
-
-                <div>
-                  <Label htmlFor="message">Message</Label>
-                  <Textarea
-                    id="message"
-                    name="message"
-                    placeholder="Your message..."
-                    required
-                    className="mt-1 min-h-[120px]"
-                  />
-                </div>
-
-                <Button
-                  type="submit"
-                  className="w-full gap-2"
-                  disabled={isSubmitting}
-                >
-                  <Send className="h-4 w-4" />
-                  {isSubmitting ? "Sending..." : "Send Message"}
-                </Button>
-              </form>
-            </Card>
-          </div>
+export default function Contact() {
+  return (
+    <section className="chapter contact" id="contact">
+      <div>
+        <p className="eyebrow">05 / Contact</p>
+        <h2>
+          Get in <em>touch</em>
+        </h2>
+        <p>Send me a project idea, a chess puzzle, or anything interesting.</p>
+        <Email address={personal.email} />
+        <Email address={personal.dartmouthEmail} />
+        <div className="outgoing">
+          {[
+            ["GitHub", personal.links.github],
+            ["LinkedIn", personal.links.linkedin],
+          ].map(([label, url]) => (
+            <a key={label} href={url} target="_blank" rel="noreferrer">
+              {label} <ArrowUpRight size={16} />
+            </a>
+          ))}
         </div>
       </div>
+      <Telescope />
+      <footer>
+        © {new Date().getFullYear()} Aayan Shah
+        <Observers />
+        <a href="#top">
+          Back to top <ArrowUp size={16} />
+        </a>
+      </footer>
     </section>
   );
-};
-
-export default Contact;
+}

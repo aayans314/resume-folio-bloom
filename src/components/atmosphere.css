@@ -1,0 +1,138 @@
+.night-sky {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse at 10% 72%, #2d223354, transparent 47%),
+    radial-gradient(ellipse at 86% 24%, #18274652, transparent 53%), #06070d;
+}
+.night-sky canvas {
+  width: 100%;
+  height: 100%;
+  opacity: 0.5;
+  mask-image: linear-gradient(105deg, #000 0%, #0009 36%, #0008 70%, #000 95%);
+}
+#chapters {
+  position: relative;
+}
+.stardust {
+  position: absolute;
+  inset: -4%;
+  animation: drift 38s ease-in-out alternate infinite;
+}
+.stardust i {
+  position: absolute;
+  background: currentColor;
+  color: #ffe2c1;
+  width: 2px;
+  height: 2px;
+  border-radius: 50%;
+  box-shadow: 0 0 5px 1px currentColor;
+  opacity: 0.38;
+  animation: scintillate ease-in-out infinite;
+}
+.stardust i:nth-child(3n) {
+  color: #a4ceff;
+}
+.stardust i:nth-child(7n)::before,
+.stardust i:nth-child(7n)::after {
+  content: "";
+  position: absolute;
+  top: -6px;
+  left: 0.5px;
+  width: 1px;
+  height: 14px;
+  background: linear-gradient(transparent, currentColor, transparent);
+}
+.stardust i:nth-child(7n)::after {
+  transform: rotate(90deg);
+}
+.night-sky.resting * {
+  animation-play-state: paused;
+}
+@keyframes drift {
+  from {
+    transform: translate(-1.4%, -2%);
+  }
+  to {
+    transform: translate(3%, 2%);
+  }
+}
+@keyframes scintillate {
+  0%,
+  64%,
+  100% {
+    opacity: 0.11;
+    transform: scale(0.55);
+  }
+  27% {
+    opacity: 0.84;
+    transform: scale(1.16);
+  }
+}
+
+.wave-band {
+  position: relative;
+  height: clamp(80px, 10vw, 174px);
+  color: #eeb375;
+  pointer-events: none;
+  overflow: clip;
+  margin-block: clamp(-58px, -3.4vw, -18px);
+}
+.wave-band svg {
+  position: absolute;
+  top: -8%;
+  left: -6%;
+  width: 112%;
+  height: 116%;
+  stroke-width: 0.8px;
+  animation: undulate 13s ease-in-out infinite alternate;
+}
+.wave-band path {
+  vector-effect: non-scaling-stroke;
+}
+.wave-band g:first-child {
+  opacity: 0.54;
+}
+.wave-crest {
+  stroke-dasharray: 1 3 1 3 1 3 1 987;
+  animation: propagate 18s linear infinite;
+  stroke: #ffebbf;
+}
+.wave-band:last-of-type {
+  transform: scaleX(-1);
+  color: #8eacde;
+}
+@keyframes undulate {
+  from {
+    transform: translateX(-3%) scaleY(0.89);
+  }
+  to {
+    transform: translateX(3%) scaleY(1.06);
+  }
+}
+@keyframes propagate {
+  to {
+    stroke-dashoffset: -1000;
+  }
+}
+@media (max-width: 700px) {
+  .wave-band svg {
+    width: 160%;
+    left: -30%;
+    stroke-width: 0.53px;
+  }
+  .stardust i:nth-child(even) {
+    display: none;
+  }
+  .night-sky canvas {
+    opacity: 0.37;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .night-sky *,
+  .wave-band * {
+    animation: none;
+  }
+}

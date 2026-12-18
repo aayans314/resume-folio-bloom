@@ -49,7 +49,6 @@ const ParticleBackground: React.FC = () => {
 
       return {
         id,
-        // Spawn slightly offscreen near the bottom to drift upward-right
         x: Math.random() * 120 - 10, // -10%..110%
         y: Math.random() * 120-10, // 100%..130%
         size: Math.random() * 20 + 3,
@@ -58,7 +57,6 @@ const ParticleBackground: React.FC = () => {
         originalSpeedX: speedX,
         originalSpeedY: speedY,
         opacity: Math.random() * 0.7 + 0.2,
-        // Near-white particles for a cleaner, subtle look
         color: `hsl(${Math.floor(Math.random() * 30) + 210}, 100%, ${Math.floor(Math.random() * 101)}%)`,
         trail: Math.random() * 10,
       };

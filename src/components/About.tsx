@@ -1,79 +1,107 @@
-import { Card } from "@/components/ui/card";
-import { Code2, Brain, Rocket } from "lucide-react";
-// Import portrait asset for left column
-// Vite will bundle this correctly
-// Adjust the relative path if the asset moves
+import { ChevronDown } from "lucide-react";
+import { useEffect, useRef, useState } from "react";
+import Fold from "./Fold";
 import portrait from "../../assets/aayanFullBody.jpg";
+import "./chapters.css";
 
-const About = () => {
-  const highlights = [
-    {
-      icon: Brain,
-      title: "AI & Machine Learning",
-      description: "Deep learning with TensorFlow, CNNs, RNNs, and transformers. Passionate about building intelligent systems.",
-    },
-    {
-      icon: Code2,
-      title: "Full-Stack Development",
-      description: "React Native, PostgreSQL, REST APIs. Creating seamless cross-platform applications.",
-    },
-    {
-      icon: Rocket,
-      title: "System Design",
-      description: "From 16-bit CPUs in VHDL to optimized algorithms. Love tackling complex technical challenges.",
-    },
-  ];
+export default function About({ active }: { active: boolean }) {
+  const [open, setOpen] = useState(false);
+  const profile = useRef<HTMLDivElement>(null);
+  const toggle = useRef<HTMLButtonElement>(null);
+  useEffect(() => {
+    if (!active) setOpen(false);
+  }, [active]);
+
+  useEffect(() => {
+    if (!open) return;
+    const el = profile.current;
+    const panel = el.querySelector("#courses");
+    // Only scroll the pinned profile, never the surrounding photon journey.
+    const resize = new ResizeObserver(() => {
+      const top = toggle.current.getBoundingClientRect().top - el.getBoundingClientRect().top + el.scrollTop;
+      el.scrollTop = Math.min(top, el.scrollHeight - el.clientHeight);
+    });
+    resize.observe(panel);
+    return () => resize.disconnect();
+  }, [open]);
 
   return (
-    <section id="about" className="py-20 bg-gradient-subtle/0">
-      <div className="container mx-auto px-4">
-        <div className="mx-auto max-w-6xl">
-          <div className="grid gap-10 md:grid-cols-[minmax(260px,340px)_1fr] items-start">
-            {/* Left: Portrait with smooth bordered rectangle */}
-            <div className="mx-auto w-full max-w-sm">
-              <div className="relative rounded-2xl p-[6px] bg-gradient-to-br from-white/30 via-white/10 to-transparent border border-white/20 shadow-xl backdrop-blur-[2px]">
-                <div className="rounded-xl overflow-hidden bg-black/20">
-                  <img
-                    src={portrait}
-                    alt="Aayan Shah portrait"
-                    className="block w-full h-full object-cover"
-                    loading="lazy"
-                  />
-                </div>
-              </div>
+    <div
+      ref={profile}
+      className="profile"
+      aria-hidden={!active}
+      onKeyDown={(event) => {
+        if (event.key === "Escape" && open) {
+          setOpen(false);
+          toggle.current.focus();
+        }
+      }}
+    >
+      <figure>
+        <img
+          src={portrait}
+          alt="Aayan in the Nepal team shirt at the 2023 International Physics Olympiad"
+          width={492}
+          height={875}
+          loading="lazy"
+        />
+        <figcaption>Team Nepal · IPhO 2023</figcaption>
+      </figure>
+      <div className="profile-copy">
+        <div className="profile-heading">
+          <p className="eyebrow">00 / About me</p>
+          <h2>
+            From Lalitpur to <em>New England</em>
+          </h2>
+        </div>
+        <p className="interests">
+          I read about math and physics for fun. Outside class, I play chess and video games, watch movies,
+          and build whatever idea I can’t shake.
+        </p>
+        <div className="degrees">
+          <h3>
+            Colby College <small>Class of 2028</small>
+          </h3>
+          <p>
+            BA in Physics and Computer Science (AI) · Mathematics minor
+            <br />
+            4.07 / 4.3 GPA · Dana and Presidential Scholar
+          </p>
+          <h3>
+            Dartmouth College <small>Class of 2029</small>
+          </h3>
+          <p>
+            BE in Computer Engineering · Dual degree
+            <br />
+            4.00 GPA in my first term
+          </p>
+          <button
+            ref={toggle}
+            type="button"
+            aria-expanded={open}
+            aria-controls="courses"
+            onClick={() => setOpen(!open)}
+          >
+            Coursework &amp; honors <ChevronDown size={16} />
+          </button>
+          <Fold id="courses" open={open}>
+            <div className="courses">
+              <h3>Physics &amp; math</h3>
+              <p>
+                Modern Physics I and II, Experiments in Modern Physics, Probability, Linear Algebra,
+                Mathematical Reasoning, Vector Calculus
+              </p>
+              <h3>Computer science &amp; engineering</h3>
+              <p>
+                Data Structures and Algorithms, Computer Organization, Programming Languages, Theory of
+                Computation, Introduction to Engineering, Systems, Software Design and Implementation
+              </p>
+              <h3>International Physics Olympiad</h3>
+              <p>Honorable Mention, Team Nepal, 2023</p>
             </div>
-
-            {/* Right: About text and highlights */}
-            <div>
-              <div className="mb-8 text-center md:text-left">
-                <h2 className="text-4xl font-bold mb-4">About Me</h2>
-                <p className="text-lg text-muted-foreground max-w-2xl md:max-w-3xl">
-                  I'm a Computer Science student at Colby College with a passion for AI, systems programming, and building impactful technology. With a 4.15 GPA and hands-on experience in machine learning, full-stack development, and algorithm optimization, I thrive on solving complex problems and creating innovative solutions.
-                </p>
-              </div>
-
-              <div className="grid md:grid-cols-3 gap-6">
-                {highlights.map((item, index) => (
-                  <Card
-                    key={index}
-                    className="p-6 hover:shadow-lg transition-all duration-300 hover:-translate-y-1 border-white/10 bg-black/40 text-white backdrop-blur-md"
-                  >
-                    <div className="mb-4">
-                      <div className="w-12 h-12 rounded-lg bg-accent/10 flex items-center justify-center">
-                        <item.icon className="h-6 w-6 text-accent" />
-                      </div>
-                    </div>
-                    <h3 className="text-xl font-semibold mb-2">{item.title}</h3>
-                    <p className="text-muted-foreground">{item.description}</p>
-                  </Card>
-                ))}
-              </div>
-            </div>
-          </div>
+          </Fold>
         </div>
       </div>
-    </section>
+    </div>
   );
-};
-
-export default About;
+}
