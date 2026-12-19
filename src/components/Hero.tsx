@@ -27,7 +27,7 @@ const places = [
   ["Nepal", "I’m from the Kathmandu Valley."],
   ["Japan", "I represented Nepal at the International Physics Olympiad."],
   ["Maine", "Colby College · Physics and computer science"],
-  ["Germany", "I spent the summer at Heidelberg University."],
+  ["Germany", "I studied optical computing with Heidelberg University’s Fischer Group."],
   ["New Hampshire", "Dartmouth College · Computer engineering"],
 ];
 const questions = [

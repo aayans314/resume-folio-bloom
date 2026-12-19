@@ -37,12 +37,13 @@ export const projects: Project[] = [
       GitHub: github("imseam-codebase"),
       "Input hardware PDF": github("imseam-codebase/blob/main/IMSEAM_Project_Input_Hardware_Integration.pdf"),
       "Original Nature Communications paper": "https://www.nature.com/articles/s41467-024-55139-4",
+      "Fischer Group": "https://www.imseam.uni-heidelberg.de/en/fischer",
     },
     feature: {
-      context: "IMSEAM, Heidelberg · 2026",
+      context: "Heidelberg University · IMSEAM · 2026",
       action: "Try the optics",
       demo: true,
-      story: "At Heidelberg, Dr. Alexander Song and Dr. Sai Nikhilesh Murty Kottapalli advised me on building a physical neural network. LEDs encode the input, a mask weights each ray, and photodiodes sum the light. I built the touchscreen input and simulated the optical layers with 3D ray tracing. Across 10,000 MNIST digits, switching from continuous digital weights to simulated one-bit photomasks took accuracy from 89.93% to 89.51%.",
+      story: "In the Fischer Group, Dr. Alexander Song and Dr. Sai Nikhilesh Murty Kottapalli advised me on building a physical neural network. LEDs encode the input, a mask weights each ray, and photodiodes sum the light. I built the touchscreen input and simulated the optical layers with 3D ray tracing. Across 10,000 MNIST digits, switching from continuous digital weights to simulated one-bit photomasks took accuracy from 89.93% to 89.51%.",
     },
   },
   {

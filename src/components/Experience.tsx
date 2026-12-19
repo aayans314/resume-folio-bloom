@@ -33,11 +33,11 @@ const stops = [
     color: "#c1a7ff",
     location: "Heidelberg, Germany",
     title: "Heidelberg University",
-    role: "Research intern, IMSEAM",
+    role: "Research intern · IMSEAM",
     period: "Jun – Aug 2026",
-    text: "I traced light from LEDs through optical masks to photodiodes in a simulated neural network.",
+    text: "I spent ten weeks in the Fischer Group through the Max Planck School Matter to Life program. The group is also part of the Max Planck Institute for Medical Research.",
     extra:
-      "I built a touchscreen input and prepared binary mask layouts for fabrication. Across 10,000 test images, the simulated optics came within 0.42 percentage points of the digital network.",
+      "I simulated how a neural network could use light to recognize handwritten digits, built a touchscreen input and prepared optical masks for fabrication. On 10,000 test images, the simulation came within 0.42 percentage points of the digital network’s accuracy.",
   },
   {
     name: "SureStart",
