@@ -1,21 +1,8 @@
 import { useEffect, useRef } from "react";
 import { wanderingThought } from "./thought";
+import FieldNotes from "./FieldNotes";
 
-const files = import.meta.glob("../notes/????-??-??-*.md", { query: "?raw", import: "default", eager: true });
-const notes = Object.keys(files)
-  .sort()
-  .reverse()
-  .map((file) => {
-    const [title, ...lines] = String(files[file]).trim().split(/\r?\n/);
-    return {
-      date: file.split("/").pop().slice(0, 10),
-      title: title.replace(/^#\s+/, ""),
-      paragraphs: lines
-        .join("\n")
-        .trim()
-        .split(/\n\s*\n/),
-    };
-  });
+const files = import.meta.glob<string>("../notes/????-??-??-*.md", { query: "?raw", import: "default", eager: true });
 
 function Sketch() {
   const sketch = useRef<SVGSVGElement>(null);
@@ -119,18 +106,9 @@ export default function Notes() {
       <div className="paper">
         <div className="eyebrow">04 / Notebook</div>
         <h2>Field notes</h2>
-        {notes.length === 0 && <p>No entries yet.</p>}
+        {Object.keys(files).length === 0 && <p>No entries yet.</p>}
         <Sketch />
-        {notes.map(({ date, title, paragraphs }) => (
-          <details key={date + title}>
-            <summary>
-              {title} · {date}
-            </summary>
-            {paragraphs.map((p, i) => (
-              <p key={i}>{p}</p>
-            ))}
-          </details>
-        ))}
+        <FieldNotes files={files} />
       </div>
     </section>
   );

@@ -66,7 +66,7 @@ export default function ProjectPreview({
           viewer.current.showModal();
         }}
       >
-        <img src={expanded ? original : thumb} alt="" loading="lazy" decoding="async" />
+        <img src={expanded ? original : thumb} alt={name + " · " + caption} loading="lazy" decoding="async" />
         <span>
           {isPoster && "View poster"} <Expand aria-hidden="true" size={16} />
         </span>

@@ -1,12 +1,8 @@
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
 import {
   ArrowDown,
-  ArrowDownRight,
   ArrowLeft,
   ArrowRight,
-  Github,
-  Linkedin,
-  Mail,
   SlidersHorizontal,
   X,
 } from "lucide-react";
@@ -14,7 +10,7 @@ import disk from "../../assets/disk.webp";
 import { beats, cityTime, clamp, journeyEnd, lightPath, portraitAt, ramp, story } from "@/lib/flight";
 import { cities } from "@/lib/globe";
 import { orbitScene } from "@/lib/orbitScene";
-import { personal } from "@/data/portfolio.json";
+import Introduction from "./Introduction";
 import Globe, { type GlobeHandle } from "./Globe";
 import Photon, { type Beacon } from "./Photon";
 import About from "./About";
@@ -221,28 +217,7 @@ export default function Hero() {
 
           <div className="intro">
             <div hidden={chapter !== 0}>
-              <p className="greeting">Hi, I’m</p>
-              <h1>
-                Aayan <em>Shah</em>
-              </h1>
-              <p className="lede">
-                I study physics and computer science at <strong>Colby</strong> and computer engineering at{" "}
-                <strong>Dartmouth</strong>.
-              </p>
-              <div className="hero-actions">
-                <a className="primary" href="#projects">
-                  Explore projects <ArrowDownRight size={19} />
-                </a>
-                <a href={personal.links.github} target="_blank" rel="noreferrer" aria-label="GitHub">
-                  <Github />
-                </a>
-                <a href={personal.links.linkedin} target="_blank" rel="noreferrer" aria-label="LinkedIn">
-                  <Linkedin />
-                </a>
-                <a href={"mailto:" + personal.email} aria-label="Email Aayan">
-                  <Mail />
-                </a>
-              </div>
+              <Introduction />
             </div>
             <div className="questions" hidden={chapter !== 1}>
               {beat === 1 && <p className="question-note">Driving Factors</p>}
