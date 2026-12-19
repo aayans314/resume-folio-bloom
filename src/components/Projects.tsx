@@ -279,7 +279,7 @@ export default function Projects() {
         <div className="lab-intro">
           <p className="eyebrow">01 / Projects</p>
           <h2 id="lab-heading">
-            Skills <em>Dispersion</em>
+            Output <em>Dispersion</em>
           </h2>
           <p>Pick a color to filter projects. Select the white beam to see them all.</p>
         </div>
