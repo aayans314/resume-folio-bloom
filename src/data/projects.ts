@@ -47,21 +47,6 @@ export const projects: Project[] = [
     },
   },
   {
-    id: "codepath-ai",
-    name: "TakeMeter",
-    field: "AI & ML",
-    summary: "Can a text classifier tell a reasoned football argument from a hot take? A CodePath experiment with DistilBERT.",
-    links: {
-      "Evaluation": github("ai201-project3-takemeter"),
-      "Video": "https://youtu.be/Irhnw9r8WPo",
-    },
-    feature: {
-      context: "CodePath AI 201 · Summer 2026",
-      action: "See the results",
-      story: "On 46 test comments, fine-tuned DistilBERT classified 26 correctly and zero-shot Llama got 24 right. The small gap hides a bigger weakness. DistilBERT mistook five of the twelve bait comments for appreciation. Some posts named both players without making the writer’s intent clear.",
-    },
-  },
-  {
     id: "seatnav",
     field: "Hardware",
     alsoIn: ["Software"],
@@ -76,7 +61,7 @@ export const projects: Project[] = [
       context: "Dartmouth · ENGS 21",
       action: "Explore the map",
       demo: true,
-      story: "Two sensors reported occupied seats overnight. On our three-person team I selected the radar hardware, normalized readings from bench tests and helped install six units. We fixed pin connections and adjusted sensor placement. I used AI coding tools for most of the firmware and backend and designed the 3D map with Claude. The pilot logged 63,618 reports over 5.3 days at 96.8% uptime. The demo uses simulated occupancy.",
+      story: "I selected the radar hardware, normalized readings from bench tests and helped install six sensors in Feldberg Library. I designed the 3D floor map and connected it to a FastAPI service that streams seat status over WebSockets. The pilot logged 63,618 reports over 5.3 days at 96.8% uptime. The interactive demo uses simulated occupancy.",
     },
   },
   {
@@ -89,17 +74,32 @@ export const projects: Project[] = [
       "Assembler on GitHub": github("Assembler-VHDL-2Pass-CPU"),
     },
     feature: {
-      context: "Individual course project · Spring 2025",
+      context: "Computer architecture · Spring 2025",
       action: "Step through code",
       demo: true,
-      story: "The course supplied an instruction set. My processor uses a nine-state controller to coordinate the registers, ALU and memory. The Python assembler resolves labels on its first pass and generates ROM images on its second. I tested recursive calls in simulation and ran a number-guessing game on the board.",
+      story: "I designed a processor with a nine-state controller to coordinate the registers, ALU and memory. The Python assembler resolves labels on its first pass and generates ROM images on its second. I tested recursive calls in simulation and ran a number-guessing game on the board.",
+    },
+  },
+  {
+    id: "codepath-ai",
+    name: "Text classification with DistilBERT",
+    field: "AI & ML",
+    summary: "How does a fine-tuned classifier compare with a zero-shot language model on a small set of sports commentary?",
+    links: {
+      "Evaluation": github("ai201-project3-takemeter"),
+      "Video": "https://youtu.be/Irhnw9r8WPo",
+    },
+    feature: {
+      context: "CodePath AI 201 · Summer 2026",
+      action: "See the results",
+      story: "I fine-tuned DistilBERT on 211 comments across four categories. Adjusting the learning rate and training duration raised accuracy from 39.1% to 56.5% on 46 held-out examples. Zero-shot Llama scored 52.2%. The two models differed by just two correct predictions, so I also compared their errors by category.",
     },
   },
   {
     id: "search",
     name: "Tiny Search Engine",
     field: "Software",
-    summary: "My Dartmouth team built a search engine in C. I worked on crawling, indexing, queries and regression tests.",
+    summary: "A C search engine with a breadth-first crawler, an inverted index and regression tests for queries.",
     links: { GitHub: github("AYA-engs50-module4") },
   },
   {

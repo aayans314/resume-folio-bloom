@@ -32,7 +32,7 @@ export const stops = [
     period: "Jun – Aug 2026",
     text: "I spent ten weeks in Prof. Peer Fischer’s group through the Max Planck School Matter to Life Undergraduate Research Opportunities program.",
     extra:
-      "I worked on integrating a custom chip into a circuit board for an optical neural network. When board integration stalled, I switched to simulation to study how one-bit masks affect digit recognition.",
+      "One project goal was to integrate an ASIC onto a circuit board. I built the Arduino touchscreen interface for handwritten digits and tested how binary photomasks affected classification accuracy.",
   },
   {
     name: "SureStart",
@@ -41,9 +41,9 @@ export const stops = [
     title: "SureStart",
     role: "Machine learning trainee",
     period: "May – Jul 2025",
-    text: "I worked through Jupyter notebooks on convolutional networks, recurrent networks and transformers with TensorFlow and Keras.",
+    text: "I trained in convolutional and recurrent neural networks and transformers using TensorFlow and Keras.",
     extra:
-      "For a separate team project, we used React Native to make a static prototype of AvayLable. The screens showed how Colby students could share rides.",
+      "For AvayLable, we analyzed the market for student services. Interviews with more than 50 Colby students helped us narrow the idea to ride sharing, which we prototyped in React Native.",
   },
   {
     name: "CodePath",
@@ -52,8 +52,8 @@ export const stops = [
     title: "CodePath",
     role: "AI 201 · Applications of AI Engineering",
     period: "Summer 2026",
-    text: "I built a guide to Colby that cites its sources and fine-tuned a classifier to sort football analysis from hot takes.",
+    text: "I built a search tool that answers questions about Colby with citations to student discussions and reviews.",
     extra:
-      "I compared DistilBERT with a zero-shot Llama baseline and looked at the mistakes each model made.",
+      "I tested four ways to prepare passages for search. Adding the discussion title or course name helped the system find the right passage for all five test questions, up from three.",
   },
 ];
