@@ -266,7 +266,7 @@
 .lab-story > div:first-child > p:first-child { color: var(--gold); }
 .lab-story > div:first-child > p + p { grid-column: 2 / -1; max-width: 72ch; color: var(--ink); }
 .lab-story .project-demo { margin-top: 26px; }
-#project-avaylable .lab-story .project-preview {
+#project-codepath-ai .lab-story .project-preview {
   margin: 26px auto 0;
   width: min(100%, 940px);
   aspect-ratio: auto;

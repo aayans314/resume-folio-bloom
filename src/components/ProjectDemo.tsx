@@ -284,35 +284,32 @@ function Fibonacci() {
   );
 }
 
-function EmbeddedDemo({ seat }: { seat: boolean }) {
+function SeatMap() {
   const [loaded, setLoaded] = useState(false);
   const seatUrl = "https://seatnav.onrender.com/?demo";
-  const link = seat ? seatUrl : "https://youtu.be/ZBMVM6sMS1M";
-  const title = seat ? "Inside Feldberg Library" : "Sajag hackathon simulation";
+  const title = "Inside Feldberg Library";
   return (
     <div className="pd-embed">
       <div className="pd-body">
         <h4>{title}</h4>
         <p>
-          {seat
-            ? "Explore the ground floor at Dartmouth with simulated occupancy data. The first load on Render may take a minute."
-            : "See how the team’s concept handles a simulated flood alert and rescue response."}
+          Explore the ground floor at Dartmouth with simulated occupancy data. The first load on Render may take a minute.
         </p>
       </div>
       <div className="pd-buttons">
         <button type="button" aria-expanded={loaded} onClick={() => setLoaded(!loaded)}>
-          {seat ? <MapPin /> : <Play />}
-          {loaded ? "Close" : seat ? "Load map" : "Load video"}
+          <MapPin />
+          {loaded ? "Close" : "Load map"}
         </button>
-        <a href={link} target="_blank" rel="noreferrer">
-          {seat ? "Open SeatNav" : "Watch on YouTube"} <ArrowUpRight />
+        <a href={seatUrl} target="_blank" rel="noreferrer">
+          Open SeatNav <ArrowUpRight />
         </a>
       </div>
       <Fold open={loaded}>
         <iframe
           title={title}
-          className={seat ? "pd-map" : "pd-video"}
-          src={seat ? seatUrl : "https://www.youtube-nocookie.com/embed/ZBMVM6sMS1M"}
+          className="pd-map"
+          src={seatUrl}
           referrerPolicy="strict-origin-when-cross-origin"
           allowFullScreen
         />
@@ -326,7 +323,7 @@ export default function ProjectDemo({ id }: { id: string }) {
     <div className="project-demo">
       {id === "optics" && <OpticalLayer />}
       {id === "cpu" && <Fibonacci />}
-      {(id === "seatnav" || id === "sajag") && <EmbeddedDemo key={id} seat={id === "seatnav"} />}
+      {id === "seatnav" && <SeatMap />}
     </div>
   );
 }

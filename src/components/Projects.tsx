@@ -222,7 +222,7 @@ function ProjectEntry({ project, jump }: { project: Project; jump?: number }) {
                 <p>{feature.context}</p>
                 <p>{feature.story}</p>
               </div>
-              {id === "avaylable" && <ProjectPreview id={id} name={name} expanded />}
+              {id === "codepath-ai" && <ProjectPreview id={id} name={name} expanded />}
               {feature.demo && <ProjectDemo id={id} />}
             </div>
           </Fold>

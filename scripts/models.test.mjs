@@ -173,10 +173,7 @@ test("each project preview has a thumbnail and a full-size source", () => {
   const asset = (path) => existsSync(new URL("../assets/" + path, import.meta.url));
   for (const { id } of projects) {
     assert.ok(asset("previews/thumb/" + id + ".webp"), id + " thumbnail");
-    const original =
-      id === "avaylable"
-        ? asset("AvayLable Poster.png")
-        : ["png", "jpg"].some((ext) => asset("previews/" + id + "." + ext));
+    const original = ["png", "jpg"].some((ext) => asset("previews/" + id + "." + ext));
     assert.ok(original, id + " original");
   }
 });

@@ -136,7 +136,6 @@
 .pd-embed .fold { margin-top: -20px; }
 .pd-embed iframe { display: block; width: 100%; margin-top: 20px; border: 0; }
 .pd-map { height: clamp(470px, 64vh, 830px); }
-.pd-video { aspect-ratio: 16/9; }
 @container (max-width: 670px) {
   .pd-layout { grid-template-columns: 100%; }
   .pd-optics { max-width: 370px; }

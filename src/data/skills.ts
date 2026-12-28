@@ -3,7 +3,7 @@ export const levels = [
     scale: "Atom",
     diagram: "Electron cloud",
     field: "Applications",
-    copy: "I build web and mobile apps, from study-seat maps to campus skill exchanges.",
+    copy: "I design interfaces, from a live library seat map to a mobile prototype for sharing rides.",
     tools: ["TypeScript", "React", "React Native", "Next.js", "Dart", "Flutter"],
   },
   {
@@ -24,7 +24,7 @@ export const levels = [
     scale: "Quarks",
     diagram: "Up quark · schematic",
     field: "Hardware",
-    copy: "I’ve programmed radar sensors and implemented a processor on an FPGA.",
+    copy: "I’ve tested radar sensors in a library and run assembly programs on an FPGA.",
     tools: ["VHDL", "Quartus", "GHDL", "GTKWave", "ESP32", "Arduino", "LTspice"],
   },
   {

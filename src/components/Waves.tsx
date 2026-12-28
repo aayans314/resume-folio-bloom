@@ -61,27 +61,21 @@ const diagrams = {
       ))}
     </>
   ),
-  sajag: (
-    <>
-      {[0, 6, 12, 18, 24].map((offset) => (
-        <path
-          key={offset}
-          d={`M4 ${29 + offset}q10 -9 20 0t20 0t20 0t20 0t20 0t20 0`}
-          opacity={1 - offset / 33}
+  "codepath-ai": (
+    <g fill="currentColor" stroke="none">
+      {/* TakeMeter's confusion matrix, with darker cells for higher counts. */}
+      {[8, 1, 2, 1, 1, 8, 0, 2, 2, 2, 3, 5, 0, 3, 1, 7].map((count, i) => (
+        <rect
+          key={i}
+          x={36 + (i % 4) * 14}
+          y={2 + Math.floor(i / 4) * 13}
+          width="12"
+          height="11"
+          rx="2"
+          opacity={0.09 + count * 0.11}
         />
       ))}
-      <path d="M10 24 32 6 54 24 83 2 115 23" opacity=".8" />
-      <path className="pulse-trace" d="M4 35q10 -9 20 0t20 0t20 0t20 0t20 0t20 0" />
-    </>
-  ),
-  avaylable: (
-    <>
-      <path d="M11 46C12 -20 109 75 117 9M11 46Q66 65 117 9M11 46 117 9" opacity=".52" />
-      <path className="pulse-trace" d="M11 46C12 -20 109 75 117 9M11 46Q66 65 117 9" />
-      <circle cx="11" cy="46" r="4" />
-      <circle cx="117" cy="9" r="4" />
-      <circle cx="64" cy="28" r="3" fill="currentColor" />
-    </>
+    </g>
   ),
 };
 

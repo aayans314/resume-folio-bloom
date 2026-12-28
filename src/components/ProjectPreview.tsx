@@ -1,14 +1,13 @@
 import { useId, useRef, useState } from "react";
 import { ArrowUpRight, Expand, X, ZoomIn, ZoomOut } from "lucide-react";
-import poster from "../../assets/AvayLable Poster.png";
 import "./projectPreview.css";
 
-const images = import.meta.glob<string>("../../assets/previews/*.{png,jpg}", {
+const images = import.meta.glob<string>("../../assets/previews/{optics,seatnav,cpu,monte-carlo,retrovault,voronoi,search,codepath-ai}.{png,jpg}", {
   eager: true,
   import: "default",
   query: "?url",
 });
-const thumbs = import.meta.glob<string>("../../assets/previews/thumb/*.webp", {
+const thumbs = import.meta.glob<string>("../../assets/previews/thumb/{optics,seatnav,cpu,monte-carlo,retrovault,voronoi,search,codepath-ai}.webp", {
   eager: true,
   import: "default",
   query: "?url",
@@ -18,19 +17,11 @@ const captions: Record<string, string> = {
   optics: "Matrix calculation and simulated optical output",
   seatnav: "Feldberg Library demo · simulated occupancy",
   cpu: "Processor simulation waveforms",
-  sajag: "Hackathon simulation · video preview",
-  avaylable: "Colby project poster",
-  arxiv: "Research paper PDF illustration",
-  "monte-carlo": "Stock price prediction fan chart",
-  pathreview: "Pull request #447",
-  textapp: "Online chat illustration · unDraw",
-  pathfinder: "Sign-in screen",
+  "monte-carlo": "Simulated stock prices · fan chart",
   retrovault: "Video walkthrough preview",
   voronoi: "Euclidean Voronoi diagram",
   search: "Search illustration · unDraw",
-  affine: "Affine cipher demo",
   "codepath-ai": "TakeMeter · test set confusion matrix",
-  "codepath-software": "CineLog · watchlist pull request",
 };
 
 export default function ProjectPreview({
@@ -49,8 +40,7 @@ export default function ProjectPreview({
   const [zoom, setZoom] = useState(false);
   const base = "../../assets/previews/";
   const thumb = thumbs[base + "thumb/" + id + ".webp"];
-  const isPoster = id === "avaylable";
-  const original = isPoster ? poster : (images[base + id + ".png"] ?? images[base + id + ".jpg"]);
+  const original = images[base + id + ".png"] ?? images[base + id + ".jpg"];
   if (!thumb || !original) return null;
   const caption = captions[id];
   return (
@@ -68,7 +58,7 @@ export default function ProjectPreview({
       >
         <img src={expanded ? original : thumb} alt={name + " · " + caption} loading="lazy" decoding="async" />
         <span>
-          {isPoster && "View poster"} <Expand aria-hidden="true" size={16} />
+          <Expand aria-hidden="true" size={16} />
         </span>
       </button>
       <dialog

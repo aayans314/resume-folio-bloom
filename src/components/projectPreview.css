@@ -39,14 +39,8 @@
 .project-preview:is(:hover, :focus-visible) span {
   color: var(--gold);
 }
-#project-cpu .project-preview img,
-#project-avaylable .project-preview img,
-#project-pathreview .project-preview img,
-#project-codepath-software .project-preview img {
+#project-cpu .project-preview img {
   object-position: top;
-}
-#project-avaylable .project-preview {
-  aspect-ratio: 4/3;
 }
 #project-monte-carlo .project-preview img,
 #project-codepath-ai .project-preview img {
@@ -131,9 +125,6 @@ html:has(.preview-viewer[open]) {
   max-height: none;
   width: max(170%, 1200px);
   max-width: none;
-}
-#project-avaylable .preview-pane[data-zoom="true"] img {
-  width: max(170%, 2100px);
 }
 @media (max-width: 670px) {
   .preview-toolbar {
