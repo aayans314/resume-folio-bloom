@@ -43,7 +43,7 @@ export const stops = [
     period: "May – Jul 2025",
     text: "I trained in convolutional and recurrent neural networks and transformers using TensorFlow and Keras.",
     extra:
-      "For AvayLable, we analyzed the market for student services. Interviews with more than 50 Colby students helped us narrow the idea to ride sharing, which we prototyped in React Native.",
+      "For AvayLable, we analyzed the market for campus transportation and built a React Native prototype showing how Colby students could request and share rides.",
   },
   {
     name: "CodePath",
